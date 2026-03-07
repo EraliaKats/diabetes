@@ -26,6 +26,17 @@
       <% end %>
     </header>
 
+    <nav class="tabs" aria-label="Primary">
+      <%= link_to "Check-in",
+                  daily_check_in_path(patient_id: @patient&.id),
+                  class: "tab is-active",
+                  data: { turbo_frame: "_top" } %>
+      <%= link_to "Scheduling Hub",
+                  scheduling_hub_path(patient_id: @patient&.id),
+                  class: "tab",
+                  data: { turbo_frame: "_top" } %>
+    </nav>
+
     <% if flash[:notice].present? %>
       <div class="toast toast--ok" role="status"><%= flash[:notice] %></div>
     <% end %>
@@ -50,4 +61,3 @@
     </p>
   </div>
 </div>
-

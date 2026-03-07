@@ -13,5 +13,8 @@ Rails.application.routes.draw do
   get "daily-check-in" => "daily_check_ins#new", as: :daily_check_in
   post "daily-check-in" => "daily_check_ins#create"
 
+  get "scheduling-hub" => "scheduling_hub#show", as: :scheduling_hub
+  get "book-early-appointment" => "bookings#early", as: :book_early_appointment
+
   root "daily_check_ins#new"
 end

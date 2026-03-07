@@ -1,17 +1,25 @@
 class DailyCheckInsController < ApplicationController
+  include PatientSelection
+
   before_action :set_patient
 
   def new
-    @patients = User.role_patient.order(:name)
+    @patients = patients_for_picker
     @check_in = CheckIn.find_or_initialize_by(user: @patient, recorded_on: Date.current)
   end
 
   def create
-    @patients = User.role_patient.order(:name)
+    @patients = patients_for_picker
     @check_in = CheckIn.find_or_initialize_by(user: @patient, recorded_on: Date.current)
     @check_in.assign_attributes(check_in_params)
 
     if @check_in.save
+      begin
+        SmartScheduling::EarlySlotRequester.call(@check_in)
+      rescue => e
+        Rails.logger.warn("Early slot request failed for user_id=#{@patient&.id}: #{e.class}: #{e.message}")
+      end
+
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: turbo_stream.update(
@@ -39,19 +47,6 @@ class DailyCheckInsController < ApplicationController
   end
 
   private
-
-  def set_patient
-    selected_id = params[:patient_id].presence || session[:patient_id]
-
-    @patient =
-      if selected_id.present?
-        User.role_patient.find(selected_id)
-      else
-        User.role_patient.order(:id).first
-      end
-
-    session[:patient_id] = @patient&.id
-  end
 
   def check_in_params
     params.require(:check_in).permit(
