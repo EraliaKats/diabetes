@@ -14,4 +14,3 @@ class CreateUsers < ActiveRecord::Migration[8.1]
     add_index :users, :role
   end
 end
-
