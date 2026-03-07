@@ -15,9 +15,9 @@ class DailyCheckInsController < ApplicationController
 
     if @check_in.save
       begin
-        SmartScheduling::EarlySlotRequester.call(@check_in)
+        ::SmartScheduling::TriageRunner.run_for_patient!(@patient)
       rescue => e
-        Rails.logger.warn("Early slot request failed for user_id=#{@patient&.id}: #{e.class}: #{e.message}")
+        Rails.logger.warn("Triage runner failed for patient_id=#{@patient&.id}: #{e.class}: #{e.message}")
       end
 
       respond_to do |format|

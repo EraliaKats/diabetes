@@ -4,6 +4,7 @@ class User < ApplicationRecord
   has_many :check_ins, dependent: :destroy
   has_many :appointments, dependent: :destroy
   has_many :early_appointment_requests, dependent: :destroy
+  has_many :triage_alerts, dependent: :destroy
 
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true

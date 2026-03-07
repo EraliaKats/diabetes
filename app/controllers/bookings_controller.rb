@@ -6,6 +6,11 @@ class BookingsController < ApplicationController
   before_action :set_patient
 
   def early
+    if @patient.nil? || @patient.early_appointment_requests.status_offered.none?
+      redirect_to scheduling_hub_path(patient_id: @patient&.id), alert: "No earlier appointment offer is available right now."
+      return
+    end
+
     base = ENV["CALENDLY_EARLY_APPOINTMENT_URL"].to_s.strip
     if base.blank?
       redirect_to scheduling_hub_path(patient_id: @patient&.id), alert: "Booking link not configured."

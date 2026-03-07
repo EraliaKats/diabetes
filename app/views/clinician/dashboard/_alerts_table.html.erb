@@ -1,0 +1,145 @@
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Alert</th>
+        <th>Next appt</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if alerts.any? %>
+        <% alerts.each do |alert| %>
+          <% patient = alert.user %>
+          <% check_in = alert.check_in %>
+          <% next_appt = @next_appointment_by_user_id&.[](patient.id) || patient.appointments.upcoming.first %>
+
+          <tr class="row row--<%= alert.severity %>">
+            <td class="cell-patient">
+              <div class="cell-patient__name"><%= patient.name %></div>
+              <div class="cell-patient__meta">
+                <span class="pill pill--soft"><%= patient.email %></span>
+                <% if check_in&.recorded_on %>
+                  <span class="muted">Last check-in: <%= check_in.recorded_on.strftime("%-d %b %Y") %></span>
+                <% end %>
+              </div>
+            </td>
+
+            <td class="cell-alert">
+              <div class="cell-alert__top">
+                <span class="pill pill--<%= alert.severity %>"><%= alert.severity.humanize %></span>
+                <% if alert.risk_score.present? %>
+                  <span class="pill">Risk <%= format("%.2f", alert.risk_score) %></span>
+                <% end %>
+              </div>
+              <div class="cell-alert__summary"><%= truncate(alert.summary, length: 120) %></div>
+              <div class="muted">Detected <%= alert.detected_at.strftime("%-d %b %Y, %H:%M") %></div>
+
+              <details class="ai-details">
+                <summary>See more</summary>
+                <div class="ai-details__body">
+                  <div class="ai-details__label">AI summary</div>
+                  <p class="ai-details__text"><%= alert.summary %></p>
+
+                  <div class="ai-details__label">Latest check-in</div>
+                  <% if check_in %>
+                    <div class="muted"><%= check_in.recorded_on.strftime("%-d %b %Y") %></div>
+
+                    <% readings = [] %>
+                    <% readings << [ "Glucose", "#{check_in.glucose_mmol_l} mmol/L" ] if check_in.glucose_mmol_l.present? %>
+                    <% if check_in.systolic_bp.present? && check_in.diastolic_bp.present? %>
+                      <% readings << [ "Blood pressure", "#{check_in.systolic_bp}/#{check_in.diastolic_bp} mmHg" ] %>
+                    <% end %>
+                    <% readings << [ "Weight", "#{check_in.weight_kg} kg" ] if check_in.weight_kg.present? %>
+
+                    <dl class="kv kv--mini ai-kv">
+                      <% if readings.any? %>
+                        <% readings.each do |label, value| %>
+                          <div class="kv__row">
+                            <dt><%= label %></dt>
+                            <dd><%= value %></dd>
+                          </div>
+                        <% end %>
+                      <% else %>
+                        <div class="kv__row">
+                          <dt>Readings</dt>
+                          <dd>None entered</dd>
+                        </div>
+                      <% end %>
+                    </dl>
+
+                    <% symptoms = [] %>
+                    <% symptoms << "Foot numbness/tingling" if check_in.symptom_foot_numbness? %>
+                    <% symptoms << "Dizzy spells" if check_in.symptom_dizziness? %>
+                    <% symptoms << "Blurred vision" if check_in.symptom_blurred_vision? %>
+                    <% symptoms << "Chest pain" if check_in.symptom_chest_pain? %>
+                    <% symptoms << "Shortness of breath" if check_in.symptom_shortness_of_breath? %>
+
+                    <% if symptoms.any? %>
+                      <p class="muted ai-details__line"><strong>Symptoms:</strong> <%= symptoms.join(", ") %></p>
+                    <% end %>
+
+                    <% if check_in.notes.present? %>
+                      <p class="muted ai-details__line"><strong>Notes:</strong> <%= check_in.notes %></p>
+                    <% end %>
+                  <% else %>
+                    <p class="muted">No check-in attached to this alert.</p>
+                  <% end %>
+
+                  <div class="ai-details__actions">
+                    <%= link_to "View patient data",
+                                clinician_patient_path(patient),
+                                class: "btn btn--secondary btn--sm",
+                                data: { turbo_frame: "_top" } %>
+                  </div>
+                </div>
+              </details>
+            </td>
+
+            <td class="cell-appt">
+              <% if next_appt %>
+                <div class="cell-appt__date"><%= next_appt.starts_at.strftime("%-d %b %Y") %></div>
+                <div class="muted"><%= next_appt.starts_at.strftime("%H:%M") %> · <%= next_appt.kind.humanize %></div>
+              <% else %>
+                <div class="muted">No upcoming appt</div>
+              <% end %>
+            </td>
+
+            <td class="cell-actions">
+              <div class="btn-row">
+                <% if alert.recommended_action == "offer_earlier_slot" %>
+                  <%= button_to "Offer earlier slot",
+                                offer_earlier_slot_clinician_triage_alert_path(alert),
+                                method: :post,
+                                class: "btn btn--primary btn--sm" %>
+                <% end %>
+
+                <% if alert.recommended_action == "cancel_appointment" %>
+                  <%= button_to "Cancel next appt",
+                                cancel_next_appointment_clinician_triage_alert_path(alert),
+                                method: :post,
+                                class: "btn btn--secondary btn--sm" %>
+                <% end %>
+
+                <%= button_to "Resolve",
+                              resolve_clinician_triage_alert_path(alert),
+                              method: :post,
+                              class: "btn btn--secondary btn--sm" %>
+
+                <%= button_to "Dismiss",
+                              dismiss_clinician_triage_alert_path(alert),
+                              method: :post,
+                              class: "btn btn--secondary btn--sm" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="4" class="muted">None.</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
