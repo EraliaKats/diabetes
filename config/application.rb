@@ -36,6 +36,12 @@ module Diabetes
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
+    # Ensure service objects autoload/eager load consistently.
+    # (In development, adding new directories under `app/` can require a server restart;
+    # keeping this explicit avoids surprises.)
+    config.autoload_paths << Rails.root.join("app/services")
+    config.eager_load_paths << Rails.root.join("app/services")
+
     # Don't generate system test files.
     config.generators.system_tests = nil
   end

@@ -648,3 +648,247 @@ a {
     font-size: 24px;
   }
 }
+
+/* Clinician dashboard (desktop-first) */
+
+.app-shell--wide {
+  max-width: 1160px;
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn--sm {
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+.clinician-card .card__heading {
+  align-items: flex-start;
+}
+
+.kpis {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.kpi {
+  border: 1px solid rgba(6, 43, 43, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  padding: 10px 12px;
+  min-width: 96px;
+  text-align: right;
+}
+
+.kpi__num {
+  font-weight: 950;
+  letter-spacing: -0.03em;
+  font-size: 18px;
+}
+
+.kpi__label {
+  color: rgba(6, 43, 43, 0.68);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.kpi--critical {
+  border-color: rgba(180, 35, 24, 0.22);
+  background: rgba(180, 35, 24, 0.06);
+}
+
+.kpi--high {
+  border-color: rgba(181, 71, 8, 0.24);
+  background: rgba(181, 71, 8, 0.06);
+}
+
+.table-wrap {
+  border: 1px solid rgba(6, 43, 43, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 900px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  color: rgba(6, 43, 43, 0.62);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px;
+  background: rgba(6, 43, 43, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid rgba(6, 43, 43, 0.12);
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(6, 43, 43, 0.10);
+  vertical-align: top;
+}
+
+.row--critical td {
+  background: rgba(180, 35, 24, 0.04);
+}
+
+.row--high td {
+  background: rgba(181, 71, 8, 0.04);
+}
+
+.row--medium td,
+.row--low td {
+  background: rgba(0, 163, 166, 0.03);
+}
+
+.cell-patient__name {
+  font-weight: 950;
+  letter-spacing: -0.02em;
+}
+
+.cell-patient__meta {
+  margin-top: 6px;
+  display: grid;
+  gap: 6px;
+}
+
+.cell-alert__top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.cell-alert__summary {
+  font-size: 14px;
+  color: rgba(6, 43, 43, 0.92);
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+
+.cell-appt__date {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+.pill--critical {
+  border-color: rgba(180, 35, 24, 0.24);
+  background: rgba(180, 35, 24, 0.08);
+  color: rgba(180, 35, 24, 0.95);
+}
+
+.pill--high {
+  border-color: rgba(181, 71, 8, 0.26);
+  background: rgba(181, 71, 8, 0.08);
+  color: rgba(133, 55, 6, 0.95);
+}
+
+.pill--medium {
+  border-color: rgba(6, 43, 43, 0.14);
+  background: rgba(6, 43, 43, 0.06);
+  color: rgba(6, 43, 43, 0.82);
+}
+
+.pill--low {
+  border-color: rgba(2, 122, 72, 0.18);
+  background: rgba(2, 122, 72, 0.06);
+  color: rgba(2, 122, 72, 0.95);
+}
+
+.dash-section {
+  padding-top: 16px;
+  margin-top: 14px;
+  border-top: 1px dashed rgba(6, 43, 43, 0.14);
+}
+
+.dash-section:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.dash-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dash-section__head .muted {
+  text-align: right;
+}
+
+.ai-details {
+  margin-top: 10px;
+}
+
+.ai-details summary {
+  cursor: pointer;
+  font-weight: 900;
+  color: var(--brand-ink);
+  font-size: 14px;
+  user-select: none;
+}
+
+.ai-details__body {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(6, 43, 43, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.ai-details__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(6, 43, 43, 0.62);
+  font-weight: 900;
+  margin: 0 0 6px;
+}
+
+.ai-details__text {
+  margin: 0 0 10px;
+  color: rgba(6, 43, 43, 0.92);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.ai-details__line {
+  margin-top: 8px;
+}
+
+.ai-details__actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ai-kv {
+  margin-top: 8px;
+}

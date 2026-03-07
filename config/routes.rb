@@ -16,5 +16,21 @@ Rails.application.routes.draw do
   get "scheduling-hub" => "scheduling_hub#show", as: :scheduling_hub
   get "book-early-appointment" => "bookings#early", as: :book_early_appointment
 
+  namespace :clinician do
+    get "/" => "dashboard#show", as: :dashboard
+    post "run-triage" => "dashboard#run_triage", as: :run_triage
+
+    resources :patients, only: [ :show ]
+
+    resources :triage_alerts, only: [] do
+      member do
+        post :offer_earlier_slot
+        post :cancel_next_appointment
+        post :resolve
+        post :dismiss
+      end
+    end
+  end
+
   root "daily_check_ins#new"
 end

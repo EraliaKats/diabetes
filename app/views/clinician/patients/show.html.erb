@@ -1,0 +1,38 @@
+<% content_for :title, "Patient Data" %>
+
+<div class="app-bg clinician-bg">
+  <div class="app-shell app-shell--wide">
+    <header class="topbar topbar--clinician">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" focusable="false">
+            <path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2Zm1 5h-2v4H7v2h4v4h2v-4h4v-2h-4V7Z" />
+          </svg>
+        </div>
+        <div class="brand__text">
+          <div class="brand__name">Accurx</div>
+          <div class="brand__sub">Clinician</div>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <%= link_to "Back to triage",
+                    clinician_dashboard_path,
+                    class: "btn btn--secondary btn--sm",
+                    data: { turbo_frame: "_top" } %>
+      </div>
+    </header>
+
+    <main class="card card--hero clinician-card">
+      <div class="card__heading">
+        <h1 class="h1"><%= @patient.name %></h1>
+        <p class="muted"><%= @patient.email %></p>
+      </div>
+
+      <p class="muted">
+        Patient data view is not implemented yet. This is a placeholder so dashboard links work for the hackathon demo.
+      </p>
+    </main>
+  </div>
+</div>
+

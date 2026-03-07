@@ -1,0 +1,89 @@
+<% content_for :title, "Clinician Dashboard" %>
+
+<div class="app-bg clinician-bg">
+  <div class="app-shell app-shell--wide">
+    <header class="topbar topbar--clinician">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" focusable="false">
+            <path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2Zm1 5h-2v4H7v2h4v4h2v-4h4v-2h-4V7Z" />
+          </svg>
+        </div>
+        <div class="brand__text">
+          <div class="brand__name">Accurx</div>
+          <div class="brand__sub">Clinician</div>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <% if @clinicians.present? %>
+          <%= form_with url: clinician_dashboard_path, method: :get, data: { turbo_frame: "_top" }, class: "patient-picker" do %>
+            <label class="sr-only" for="clinician_id">Clinician</label>
+            <%= select_tag :clinician_id,
+                           options_from_collection_for_select(@clinicians, :id, :name, @clinician&.id),
+                           class: "select",
+                           onchange: "this.form.requestSubmit()" %>
+          <% end %>
+        <% end %>
+
+        <%= button_to "Refresh alerts", clinician_run_triage_path, method: :post, class: "btn btn--secondary btn--sm" %>
+      </div>
+    </header>
+
+    <% if flash[:notice].present? %>
+      <div class="toast toast--ok" role="status"><%= flash[:notice] %></div>
+    <% end %>
+
+    <% if flash[:alert].present? %>
+      <div class="toast toast--err" role="alert"><%= flash[:alert] %></div>
+    <% end %>
+
+    <main class="card card--hero clinician-card">
+      <div class="card__heading">
+        <h1 class="h1">Clinical triage</h1>
+        <div class="kpis" aria-label="Summary">
+          <div class="kpi kpi--critical">
+            <div class="kpi__num"><%= @critical_count %></div>
+            <div class="kpi__label">Critical</div>
+          </div>
+          <div class="kpi kpi--high">
+            <div class="kpi__num"><%= @high_count %></div>
+            <div class="kpi__label">High</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__num"><%= @open_count %></div>
+            <div class="kpi__label">Open</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="dash-section">
+        <div class="dash-section__head">
+          <h2 class="h2">Critical alerts</h2>
+          <p class="muted">Severe warning signs (e.g. consecutive extreme hyperglycaemia).</p>
+        </div>
+        <%= render "clinician/dashboard/alerts_table", alerts: @critical_alerts %>
+      </section>
+
+      <section class="dash-section">
+        <div class="dash-section__head">
+          <h2 class="h2">High priority</h2>
+          <p class="muted">Patients who likely need an earlier review.</p>
+        </div>
+        <%= render "clinician/dashboard/alerts_table", alerts: @high_alerts %>
+      </section>
+
+      <section class="dash-section">
+        <div class="dash-section__head">
+          <h2 class="h2">Schedule optimisation</h2>
+          <p class="muted">Patients who may be stable enough to free an upcoming slot.</p>
+        </div>
+        <%= render "clinician/dashboard/alerts_table", alerts: @optimisation_alerts %>
+      </section>
+    </main>
+
+    <p class="footnote">
+      Hackathon prototype. Alerts are generated from recent check-ins and intended to support clinical triage, not replace it.
+    </p>
+  </div>
+</div>

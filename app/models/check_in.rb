@@ -1,6 +1,7 @@
 class CheckIn < ApplicationRecord
   belongs_to :user
   has_many :early_appointment_requests, dependent: :nullify
+  has_many :triage_alerts, dependent: :nullify
 
   validates :recorded_on, presence: true, uniqueness: { scope: :user_id }
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_07_191804) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_07_200256) do
   create_table "appointments", force: :cascade do |t|
     t.string "clinician_name"
     t.datetime "created_at", null: false
@@ -63,6 +63,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_191804) do
     t.index ["user_id"], name: "index_early_appointment_requests_on_user_id"
   end
 
+  create_table "triage_alerts", force: :cascade do |t|
+    t.integer "check_in_id"
+    t.datetime "created_at", null: false
+    t.datetime "detected_at", null: false
+    t.string "kind", null: false
+    t.string "recommended_action", default: "review", null: false
+    t.datetime "resolved_at"
+    t.decimal "risk_score", precision: 3, scale: 2
+    t.string "severity", default: "high", null: false
+    t.string "status", default: "open", null: false
+    t.text "summary", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["check_in_id"], name: "index_triage_alerts_on_check_in_id"
+    t.index ["status", "severity"], name: "index_triage_alerts_on_status_and_severity"
+    t.index ["user_id", "status"], name: "index_triage_alerts_on_user_id_and_status"
+    t.index ["user_id"], name: "index_triage_alerts_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -78,4 +97,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_191804) do
   add_foreign_key "check_ins", "users"
   add_foreign_key "early_appointment_requests", "check_ins"
   add_foreign_key "early_appointment_requests", "users"
+  add_foreign_key "triage_alerts", "check_ins"
+  add_foreign_key "triage_alerts", "users"
 end
