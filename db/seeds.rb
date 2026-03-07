@@ -24,3 +24,23 @@ end
     user.role = :patient
   end
 end
+
+User.role_patient.order(:id).each_with_index do |patient, index|
+  next_appt_at = Time.zone.now.beginning_of_day + (21 + (index * 7)).days + 10.hours
+
+  Appointment.find_or_create_by!(user: patient, starts_at: next_appt_at) do |appt|
+    appt.kind = :clinic
+    appt.status = :scheduled
+    appt.location = "NHS Diabetes Clinic"
+    appt.clinician_name = "Diabetes Team"
+  end
+end
+
+# Demo: show an "eligible for earlier slot" banner for the default-selected patient.
+if (patient = User.role_patient.order(:id).first)
+  check_in = CheckIn.find_or_initialize_by(user: patient, recorded_on: Date.current)
+  check_in.assign_attributes(glucose_mmol_l: 12.8)
+  check_in.save!
+
+  SmartScheduling::EarlySlotRequester.call(check_in)
+end

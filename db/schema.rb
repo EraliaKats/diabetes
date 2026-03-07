@@ -10,7 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_07_164924) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_07_191804) do
+  create_table "appointments", force: :cascade do |t|
+    t.string "clinician_name"
+    t.datetime "created_at", null: false
+    t.string "kind", default: "clinic", null: false
+    t.string "location"
+    t.text "notes"
+    t.datetime "rescheduled_at"
+    t.datetime "rescheduled_from_at"
+    t.datetime "starts_at", null: false
+    t.string "status", default: "scheduled", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["status"], name: "index_appointments_on_status"
+    t.index ["user_id", "starts_at"], name: "index_appointments_on_user_id_and_starts_at"
+    t.index ["user_id"], name: "index_appointments_on_user_id"
+  end
+
   create_table "check_ins", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "diastolic_bp"
@@ -30,6 +47,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_164924) do
     t.index ["user_id"], name: "index_check_ins_on_user_id"
   end
 
+  create_table "early_appointment_requests", force: :cascade do |t|
+    t.integer "check_in_id"
+    t.datetime "created_at", null: false
+    t.text "reason"
+    t.datetime "requested_at", null: false
+    t.boolean "requested_by_system", default: true, null: false
+    t.datetime "resolved_at"
+    t.string "status", default: "requested", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.integer "window_days", default: 14, null: false
+    t.index ["check_in_id"], name: "index_early_appointment_requests_on_check_in_id"
+    t.index ["user_id", "status"], name: "index_early_appointment_requests_on_user_id_and_status"
+    t.index ["user_id"], name: "index_early_appointment_requests_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -41,5 +74,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_164924) do
     t.check_constraint "role IN ('patient', 'clinician')", name: "users_role_check"
   end
 
+  add_foreign_key "appointments", "users"
   add_foreign_key "check_ins", "users"
+  add_foreign_key "early_appointment_requests", "check_ins"
+  add_foreign_key "early_appointment_requests", "users"
 end

@@ -53,10 +53,13 @@
   </div>
 
   <div class="success__actions">
+    <%= link_to "View Scheduling Hub",
+                scheduling_hub_path(patient_id: patient&.id),
+                class: "btn btn--primary",
+                data: { turbo_frame: "_top" } %>
     <%= link_to "Update today's check-in",
                 daily_check_in_path(patient_id: patient&.id),
                 class: "btn btn--secondary",
                 data: { turbo_frame: "daily_check_in" } %>
   </div>
 </div>
-

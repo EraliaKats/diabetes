@@ -2,6 +2,8 @@ class User < ApplicationRecord
   enum :role, { patient: "patient", clinician: "clinician" }, prefix: true
 
   has_many :check_ins, dependent: :destroy
+  has_many :appointments, dependent: :destroy
+  has_many :early_appointment_requests, dependent: :destroy
 
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true
