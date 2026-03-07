@@ -1,0 +1,113 @@
+<%= form_with model: check_in,
+              url: daily_check_in_path(patient_id: patient&.id),
+              method: :post,
+              class: "checkin-form" do |f| %>
+  <% if check_in.persisted? %>
+    <div class="hint hint--ok" role="status">
+      Saved today at <%= check_in.updated_at.strftime("%H:%M") %>. Update anything below if it changed.
+    </div>
+  <% end %>
+
+  <% if check_in.errors.any? %>
+    <div class="alert alert--error" role="alert">
+      <p class="alert__title">Please check the form</p>
+      <ul class="alert__list">
+        <% check_in.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <section class="section">
+    <h2 class="h2">Today's readings</h2>
+
+    <div class="fields">
+      <div class="field">
+        <%= f.label :glucose_mmol_l, "Blood glucose (mmol/L)", class: "label" %>
+        <%= f.number_field :glucose_mmol_l,
+                           class: "input",
+                           inputmode: "decimal",
+                           min: 0,
+                           placeholder: "e.g. 7.2",
+                           step: 0.1 %>
+      </div>
+
+      <div class="field">
+        <span class="label">Blood pressure (mmHg)</span>
+        <div class="bp">
+          <div class="bp__cell">
+            <label class="sr-only" for="<%= "#{f.object_name}_systolic_bp" %>">Systolic</label>
+            <%= f.number_field :systolic_bp,
+                               class: "input",
+                               inputmode: "numeric",
+                               min: 0,
+                               placeholder: "Systolic" %>
+          </div>
+          <span class="bp__slash" aria-hidden="true">/</span>
+          <div class="bp__cell">
+            <label class="sr-only" for="<%= "#{f.object_name}_diastolic_bp" %>">Diastolic</label>
+            <%= f.number_field :diastolic_bp,
+                               class: "input",
+                               inputmode: "numeric",
+                               min: 0,
+                               placeholder: "Diastolic" %>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <%= f.label :weight_kg, "Weight (kg)", class: "label" %>
+        <%= f.number_field :weight_kg,
+                           class: "input",
+                           inputmode: "decimal",
+                           min: 0,
+                           placeholder: "e.g. 74.5",
+                           step: 0.1 %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="h2">Symptoms (tick any)</h2>
+    <div class="checks">
+      <label class="check">
+        <%= f.check_box :symptom_foot_numbness, class: "check__box" %>
+        <span class="check__text">Foot numbness or tingling</span>
+      </label>
+
+      <label class="check">
+        <%= f.check_box :symptom_dizziness, class: "check__box" %>
+        <span class="check__text">Dizzy spells</span>
+      </label>
+
+      <label class="check">
+        <%= f.check_box :symptom_blurred_vision, class: "check__box" %>
+        <span class="check__text">Blurred vision</span>
+      </label>
+
+      <label class="check check--warn">
+        <%= f.check_box :symptom_chest_pain, class: "check__box" %>
+        <span class="check__text">Chest pain</span>
+      </label>
+
+      <label class="check check--warn">
+        <%= f.check_box :symptom_shortness_of_breath, class: "check__box" %>
+        <span class="check__text">Shortness of breath</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="section">
+    <%= f.label :notes, "Anything else? (optional)", class: "label" %>
+    <%= f.text_area :notes,
+                    class: "textarea",
+                    placeholder: "e.g. missed a dose, felt unwell after lunch...",
+                    rows: 3 %>
+  </section>
+
+  <div class="actions">
+    <%= f.submit(check_in.persisted? ? "Update check-in" : "Save check-in", class: "btn btn--primary") %>
+    <p class="actions__hint">Takes about 30 seconds. You can leave fields blank.</p>
+  </div>
+<% end %>

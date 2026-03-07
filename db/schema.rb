@@ -10,7 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_07_164924) do
+  create_table "check_ins", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "diastolic_bp"
+    t.decimal "glucose_mmol_l", precision: 4, scale: 1
+    t.text "notes"
+    t.date "recorded_on", null: false
+    t.boolean "symptom_blurred_vision", default: false, null: false
+    t.boolean "symptom_chest_pain", default: false, null: false
+    t.boolean "symptom_dizziness", default: false, null: false
+    t.boolean "symptom_foot_numbness", default: false, null: false
+    t.boolean "symptom_shortness_of_breath", default: false, null: false
+    t.integer "systolic_bp"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.decimal "weight_kg", precision: 5, scale: 1
+    t.index ["user_id", "recorded_on"], name: "index_check_ins_on_user_id_and_recorded_on", unique: true
+    t.index ["user_id"], name: "index_check_ins_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", null: false
@@ -21,4 +40,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_120000) do
     t.index ["role"], name: "index_users_on_role"
     t.check_constraint "role IN ('patient', 'clinician')", name: "users_role_check"
   end
+
+  add_foreign_key "check_ins", "users"
 end

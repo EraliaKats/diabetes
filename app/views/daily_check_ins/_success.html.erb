@@ -1,0 +1,62 @@
+<% readings = [] %>
+<% readings << [ "Blood glucose", "#{check_in.glucose_mmol_l} mmol/L" ] if check_in.glucose_mmol_l.present? %>
+<% if check_in.systolic_bp.present? && check_in.diastolic_bp.present? %>
+  <% readings << [ "Blood pressure", "#{check_in.systolic_bp}/#{check_in.diastolic_bp} mmHg" ] %>
+<% end %>
+<% readings << [ "Weight", "#{check_in.weight_kg} kg" ] if check_in.weight_kg.present? %>
+
+<% symptoms = [] %>
+<% symptoms << "Foot numbness/tingling" if check_in.symptom_foot_numbness? %>
+<% symptoms << "Dizzy spells" if check_in.symptom_dizziness? %>
+<% symptoms << "Blurred vision" if check_in.symptom_blurred_vision? %>
+<% symptoms << "Chest pain" if check_in.symptom_chest_pain? %>
+<% symptoms << "Shortness of breath" if check_in.symptom_shortness_of_breath? %>
+
+<div class="success">
+  <div class="success__badge">Saved</div>
+  <h2 class="h2">You're done for today</h2>
+  <p class="muted">
+    <%= patient&.name.presence || "Patient" %>
+    <span aria-hidden="true">·</span>
+    Saved at <%= check_in.updated_at.strftime("%H:%M") %>
+  </p>
+
+  <div class="summary">
+    <h3 class="h3">Summary</h3>
+    <dl class="kv">
+      <% if readings.any? %>
+        <% readings.each do |label, value| %>
+          <div class="kv__row">
+            <dt><%= label %></dt>
+            <dd><%= value %></dd>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="kv__row">
+          <dt>Readings</dt>
+          <dd>None entered</dd>
+        </div>
+      <% end %>
+
+      <div class="kv__row">
+        <dt>Symptoms</dt>
+        <dd><%= symptoms.any? ? symptoms.join(", ") : "None ticked" %></dd>
+      </div>
+
+      <% if check_in.notes.present? %>
+        <div class="kv__row">
+          <dt>Notes</dt>
+          <dd><%= check_in.notes %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </div>
+
+  <div class="success__actions">
+    <%= link_to "Update today's check-in",
+                daily_check_in_path(patient_id: patient&.id),
+                class: "btn btn--secondary",
+                data: { turbo_frame: "daily_check_in" } %>
+  </div>
+</div>
+

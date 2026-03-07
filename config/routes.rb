@@ -10,5 +10,8 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  get "daily-check-in" => "daily_check_ins#new", as: :daily_check_in
+  post "daily-check-in" => "daily_check_ins#create"
+
+  root "daily_check_ins#new"
 end
