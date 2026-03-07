@@ -100,4 +100,3 @@ module SmartScheduling
     end
   end
 end
-

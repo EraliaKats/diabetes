@@ -5,4 +5,3 @@ module Clinician
     end
   end
 end
-
