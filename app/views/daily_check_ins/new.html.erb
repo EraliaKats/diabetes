@@ -1,0 +1,53 @@
+<% content_for :title, "Daily Check-In" %>
+
+<div class="app-bg">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" focusable="false">
+            <path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2Zm1 5h-2v4H7v2h4v4h2v-4h4v-2h-4V7Z" />
+          </svg>
+        </div>
+        <div class="brand__text">
+          <div class="brand__name">Accurx</div>
+          <div class="brand__sub">Diabetes</div>
+        </div>
+      </div>
+
+      <% if @patients.present? %>
+        <%= form_with url: daily_check_in_path, method: :get, data: { turbo_frame: "_top" }, class: "patient-picker" do %>
+          <label class="sr-only" for="patient_id">Patient</label>
+          <%= select_tag :patient_id,
+                         options_from_collection_for_select(@patients, :id, :name, @patient&.id),
+                         class: "select",
+                         onchange: "this.form.requestSubmit()" %>
+        <% end %>
+      <% end %>
+    </header>
+
+    <% if flash[:notice].present? %>
+      <div class="toast toast--ok" role="status"><%= flash[:notice] %></div>
+    <% end %>
+
+    <% if flash[:alert].present? %>
+      <div class="toast toast--err" role="alert"><%= flash[:alert] %></div>
+    <% end %>
+
+    <main class="card card--hero">
+      <div class="card__heading">
+        <h1 class="h1">Daily check-in</h1>
+        <p class="muted"><%= Date.current.strftime("%A %-d %B %Y") %></p>
+      </div>
+
+      <%= turbo_frame_tag "daily_check_in" do %>
+        <%= render "daily_check_ins/form", patient: @patient, check_in: @check_in %>
+      <% end %>
+    </main>
+
+    <p class="footnote">
+      If you feel severely unwell, call 999. For urgent advice, contact NHS 111.
+    </p>
+  </div>
+</div>
+
