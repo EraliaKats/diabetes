@@ -18,4 +18,3 @@ module PatientSelection
     User.role_patient.order(:name)
   end
 end
-
