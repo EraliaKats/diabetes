@@ -33,7 +33,11 @@ This is a Rails 8.1 + Hotwire (Turbo) prototype solving for the Accurx challenge
 ### Prereqs
 - Ruby `3.4.4` (see `.ruby-version`)
 - Bundler
-- SQLite3
+- PostgreSQL (local install or Docker)
+
+The app uses the `pg` gem, so you may also need libpq headers installed:
+- macOS (Homebrew): `brew install libpq`
+- Debian/Ubuntu: `sudo apt-get install libpq-dev`
 
 ### Install
 ```sh
@@ -46,6 +50,19 @@ bin/rails db:setup
 ```
 
 This creates the database, runs migrations, and seeds demo users + demo data.
+
+If you don't have Postgres installed locally, you can run it via Docker:
+```sh
+docker compose up -d postgres
+```
+
+If you're running Postgres via Docker, you can set:
+```sh
+export POSTGRES_HOST=127.0.0.1
+export POSTGRES_PORT=5432
+export POSTGRES_USER=postgres
+export POSTGRES_PASSWORD=postgres
+```
 
 ### Run
 ```sh
